@@ -57,7 +57,7 @@ namespace TwelveLabs
         public global::System.DateTime? CreatedAt { get; set; }
 
         /// <summary>
-        /// User-defined metadata for this asset. This field is absent when no metadata has been set.
+        /// User-defined metadata for this asset. This field is absent when no metadata has been set, and in the response of the [`POST`](/v1.3/api-reference/upload-content/direct-uploads/create) method of the `/assets` endpoint.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("user_metadata")]
         public global::System.Collections.Generic.Dictionary<string, global::TwelveLabs.UserMetadataValue>? UserMetadata { get; set; }
@@ -143,7 +143,7 @@ namespace TwelveLabs
         /// The date and time, in RFC 3339 format ("YYYY-MM-DDTHH:mm:ssZ"), when the asset was created.
         /// </param>
         /// <param name="userMetadata">
-        /// User-defined metadata for this asset. This field is absent when no metadata has been set.
+        /// User-defined metadata for this asset. This field is absent when no metadata has been set, and in the response of the [`POST`](/v1.3/api-reference/upload-content/direct-uploads/create) method of the `/assets` endpoint.
         /// </param>
         /// <param name="source">
         /// Describes where the asset came from. Present only for assets imported through a connector; absent for assets uploaded directly to the `/assets` endpoint.

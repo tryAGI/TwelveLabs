@@ -38,7 +38,7 @@ namespace TwelveLabs
 
         /// <summary>
         /// Delete the user-defined metadata of an asset<br/>
-        /// This method deletes the user-defined metadata of the specified asset. To achieve the same result, you can also send an empty object (`{}`) in the `user_metadata` field of the [`PUT`](/v1.3/api-reference/upload-content/direct-uploads/replace-user-metadata) method.<br/>
+        /// This method deletes the user-defined metadata of the specified asset. Changes apply to all indexed assets associated with this asset. To achieve the same result, you can also send an empty object (`{}`) in the `user_metadata` field of the [`PUT`](/v1.3/api-reference/upload-content/direct-uploads/replace-user-metadata) method.<br/>
         /// This action cannot be undone.
         /// </summary>
         /// <param name="assetId"></param>
@@ -58,7 +58,7 @@ namespace TwelveLabs
         }
         /// <summary>
         /// Delete the user-defined metadata of an asset<br/>
-        /// This method deletes the user-defined metadata of the specified asset. To achieve the same result, you can also send an empty object (`{}`) in the `user_metadata` field of the [`PUT`](/v1.3/api-reference/upload-content/direct-uploads/replace-user-metadata) method.<br/>
+        /// This method deletes the user-defined metadata of the specified asset. Changes apply to all indexed assets associated with this asset. To achieve the same result, you can also send an empty object (`{}`) in the `user_metadata` field of the [`PUT`](/v1.3/api-reference/upload-content/direct-uploads/replace-user-metadata) method.<br/>
         /// This action cannot be undone.
         /// </summary>
         /// <param name="assetId"></param>

@@ -40,7 +40,7 @@ namespace TwelveLabs
 
         /// <summary>
         /// Update the user-defined metadata of an asset<br/>
-        /// This method updates the user-defined metadata of the specified asset. The platform merges your changes with the existing metadata:<br/>
+        /// This method updates the user-defined metadata of the specified asset. Changes apply to all indexed assets associated with this asset. The platform merges your changes with the existing metadata:<br/>
         /// - A key with a value creates or replaces that key.<br/>
         /// - A key set to `null` deletes that key.<br/>
         /// - A key set to an empty string (`""`) or an empty array (`[]`) is ignored.<br/>
@@ -69,7 +69,7 @@ namespace TwelveLabs
         }
         /// <summary>
         /// Update the user-defined metadata of an asset<br/>
-        /// This method updates the user-defined metadata of the specified asset. The platform merges your changes with the existing metadata:<br/>
+        /// This method updates the user-defined metadata of the specified asset. Changes apply to all indexed assets associated with this asset. The platform merges your changes with the existing metadata:<br/>
         /// - A key with a value creates or replaces that key.<br/>
         /// - A key set to `null` deletes that key.<br/>
         /// - A key set to an empty string (`""`) or an empty array (`[]`) is ignored.<br/>
@@ -505,7 +505,7 @@ namespace TwelveLabs
         }
         /// <summary>
         /// Update the user-defined metadata of an asset<br/>
-        /// This method updates the user-defined metadata of the specified asset. The platform merges your changes with the existing metadata:<br/>
+        /// This method updates the user-defined metadata of the specified asset. Changes apply to all indexed assets associated with this asset. The platform merges your changes with the existing metadata:<br/>
         /// - A key with a value creates or replaces that key.<br/>
         /// - A key set to `null` deletes that key.<br/>
         /// - A key set to an empty string (`""`) or an empty array (`[]`) is ignored.<br/>
