@@ -52,7 +52,7 @@ namespace TwelveLabs
         public global::TwelveLabs.IndexedAssetDetailedSystemMetadata? SystemMetadata { get; set; }
 
         /// <summary>
-        /// User-defined metadata for this indexed asset.
+        /// User-defined metadata for this indexed asset. This field is absent when no metadata has been set.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("user_metadata")]
         public global::System.Collections.Generic.Dictionary<string, global::TwelveLabs.UserMetadataValue>? UserMetadata { get; set; }
@@ -106,7 +106,7 @@ namespace TwelveLabs
         /// System-generated metadata about the indexed asset.
         /// </param>
         /// <param name="userMetadata">
-        /// User-defined metadata for this indexed asset.
+        /// User-defined metadata for this indexed asset. This field is absent when no metadata has been set.
         /// </param>
         /// <param name="hls">
         /// The platform returns this object only for the videos that you uploaded with the `enable_video_stream` parameter set to `true`.

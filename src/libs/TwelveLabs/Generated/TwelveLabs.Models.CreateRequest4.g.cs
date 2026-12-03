@@ -23,7 +23,8 @@ namespace TwelveLabs
         public bool? EnableVideoStream { get; set; }
 
         /// <summary>
-        /// Metadata that helps you categorize your assets. You can specify a list of keys and values. Keys are strings, and values can be a string, a number, a boolean, or an array of strings. A key set to an empty string (`""`), an empty array (`[]`), or `null` is omitted. Send an integer wider than 53 bits (-9007199254740991 to 9007199254740991), and any identifier you want preserved verbatim, as a string.
+        /// Metadata that helps you categorize your assets. You can specify a list of keys and values. Keys are strings, and values can be a string, a number, a boolean, or an array of strings. A key set to an empty string (`""`) or an empty array (`[]`) is ignored, and a key set to `null` deletes that key. Send an integer wider than 53 bits (-9007199254740991 to 9007199254740991), and any identifier you want preserved verbatim, as a string.<br/>
+        /// When omitted, the platform keeps the existing metadata of the associated asset. When provided, the platform merges these keys into the metadata of the associated asset, replacing matching keys. Changes apply to all indexed assets associated with that asset across all indexes.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("user_metadata")]
         public global::System.Collections.Generic.Dictionary<string, global::TwelveLabs.UserMetadataValue>? UserMetadata { get; set; }
@@ -45,7 +46,8 @@ namespace TwelveLabs
         /// Default Value: false
         /// </param>
         /// <param name="userMetadata">
-        /// Metadata that helps you categorize your assets. You can specify a list of keys and values. Keys are strings, and values can be a string, a number, a boolean, or an array of strings. A key set to an empty string (`""`), an empty array (`[]`), or `null` is omitted. Send an integer wider than 53 bits (-9007199254740991 to 9007199254740991), and any identifier you want preserved verbatim, as a string.
+        /// Metadata that helps you categorize your assets. You can specify a list of keys and values. Keys are strings, and values can be a string, a number, a boolean, or an array of strings. A key set to an empty string (`""`) or an empty array (`[]`) is ignored, and a key set to `null` deletes that key. Send an integer wider than 53 bits (-9007199254740991 to 9007199254740991), and any identifier you want preserved verbatim, as a string.<br/>
+        /// When omitted, the platform keeps the existing metadata of the associated asset. When provided, the platform merges these keys into the metadata of the associated asset, replacing matching keys. Changes apply to all indexed assets associated with that asset across all indexes.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

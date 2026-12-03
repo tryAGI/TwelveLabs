@@ -52,6 +52,12 @@ namespace TwelveLabs
         public global::TwelveLabs.IndexedAssetSystemMetadata? SystemMetadata { get; set; }
 
         /// <summary>
+        /// User-defined metadata for this indexed asset. This field is absent when no metadata has been set.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("user_metadata")]
+        public global::System.Collections.Generic.Dictionary<string, global::TwelveLabs.UserMetadataValue>? UserMetadata { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -81,6 +87,9 @@ namespace TwelveLabs
         /// <param name="systemMetadata">
         /// System-generated metadata about the indexed asset.
         /// </param>
+        /// <param name="userMetadata">
+        /// User-defined metadata for this indexed asset. This field is absent when no metadata has been set.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -91,7 +100,8 @@ namespace TwelveLabs
             string? updatedAt,
             string? indexedAt,
             global::TwelveLabs.IndexedAssetStatus? status,
-            global::TwelveLabs.IndexedAssetSystemMetadata? systemMetadata)
+            global::TwelveLabs.IndexedAssetSystemMetadata? systemMetadata,
+            global::System.Collections.Generic.Dictionary<string, global::TwelveLabs.UserMetadataValue>? userMetadata)
         {
             this.Id = id;
             this.AssetId = assetId;
@@ -100,6 +110,7 @@ namespace TwelveLabs
             this.IndexedAt = indexedAt;
             this.Status = status;
             this.SystemMetadata = systemMetadata;
+            this.UserMetadata = userMetadata;
         }
 
         /// <summary>

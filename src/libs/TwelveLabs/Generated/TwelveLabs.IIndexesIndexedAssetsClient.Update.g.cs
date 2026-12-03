@@ -6,7 +6,11 @@ namespace TwelveLabs
     {
         /// <summary>
         /// Partial update indexed asset information<br/>
-        /// This method updates one or more fields of the metadata of an indexed asset. Also, can delete a field by setting it to `null`.
+        /// This method updates the user-defined metadata of an indexed asset and its associated asset. Changes apply to all indexed assets associated with that asset across all indexes. The platform merges your changes with the existing metadata:<br/>
+        /// - A key with a value creates or replaces that key.<br/>
+        /// - A key set to `null` deletes that key.<br/>
+        /// - A key set to an empty string (`""`) or an empty array (`[]`) is ignored.<br/>
+        /// - A key you omit from the request keeps its current value.
         /// </summary>
         /// <param name="indexId"></param>
         /// <param name="indexedAssetId"></param>
@@ -23,7 +27,11 @@ namespace TwelveLabs
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Partial update indexed asset information<br/>
-        /// This method updates one or more fields of the metadata of an indexed asset. Also, can delete a field by setting it to `null`.
+        /// This method updates the user-defined metadata of an indexed asset and its associated asset. Changes apply to all indexed assets associated with that asset across all indexes. The platform merges your changes with the existing metadata:<br/>
+        /// - A key with a value creates or replaces that key.<br/>
+        /// - A key set to `null` deletes that key.<br/>
+        /// - A key set to an empty string (`""`) or an empty array (`[]`) is ignored.<br/>
+        /// - A key you omit from the request keeps its current value.
         /// </summary>
         /// <param name="indexId"></param>
         /// <param name="indexedAssetId"></param>
@@ -40,7 +48,11 @@ namespace TwelveLabs
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Partial update indexed asset information<br/>
-        /// This method updates one or more fields of the metadata of an indexed asset. Also, can delete a field by setting it to `null`.
+        /// This method updates the user-defined metadata of an indexed asset and its associated asset. Changes apply to all indexed assets associated with that asset across all indexes. The platform merges your changes with the existing metadata:<br/>
+        /// - A key with a value creates or replaces that key.<br/>
+        /// - A key set to `null` deletes that key.<br/>
+        /// - A key set to an empty string (`""`) or an empty array (`[]`) is ignored.<br/>
+        /// - A key you omit from the request keeps its current value.
         /// </summary>
         /// <param name="indexId"></param>
         /// <param name="indexedAssetId"></param>
