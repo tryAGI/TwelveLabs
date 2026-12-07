@@ -132,6 +132,11 @@ namespace TwelveLabs
         /// <summary>
         ///
         /// </summary>
+        public KnowledgeStoreMetadataKeysClient KnowledgeStoreMetadataKeys { get; }
+
+        /// <summary>
+        ///
+        /// </summary>
         public KnowledgeStoresClient KnowledgeStores { get; }
 
         /// <summary>
