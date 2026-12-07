@@ -11,7 +11,7 @@ namespace TwelveLabs
         /// - A key set to `null` deletes that key.<br/>
         /// - A key set to an empty string (`""`) or an empty array (`[]`) is ignored.<br/>
         /// - A key you omit from the request keeps its current value.<br/>
-        /// The `metadata` field of the item does not change. If the merged result contains more than 50 pairs, the request fails.<br/>
+        /// The `metadata` field of the item does not change. If the merged result contains more than 50 pairs, the request fails. If the request adds new keys and the knowledge store then has more than 256 metadata keys, the request fails. For how the platform counts keys, see the `item_metadata` field of the request.<br/>
         /// To replace all item metadata in a single call, use the [`PUT`](/v1.3/api-reference/knowledge-store-items/replace-item-metadata) method of the `/knowledge-stores/{knowledge_store_id}/items/{item_id}/item-metadata` endpoint instead.
         /// </summary>
         /// <param name="knowledgeStoreId"></param>
@@ -34,7 +34,7 @@ namespace TwelveLabs
         /// - A key set to `null` deletes that key.<br/>
         /// - A key set to an empty string (`""`) or an empty array (`[]`) is ignored.<br/>
         /// - A key you omit from the request keeps its current value.<br/>
-        /// The `metadata` field of the item does not change. If the merged result contains more than 50 pairs, the request fails.<br/>
+        /// The `metadata` field of the item does not change. If the merged result contains more than 50 pairs, the request fails. If the request adds new keys and the knowledge store then has more than 256 metadata keys, the request fails. For how the platform counts keys, see the `item_metadata` field of the request.<br/>
         /// To replace all item metadata in a single call, use the [`PUT`](/v1.3/api-reference/knowledge-store-items/replace-item-metadata) method of the `/knowledge-stores/{knowledge_store_id}/items/{item_id}/item-metadata` endpoint instead.
         /// </summary>
         /// <param name="knowledgeStoreId"></param>
@@ -57,7 +57,7 @@ namespace TwelveLabs
         /// - A key set to `null` deletes that key.<br/>
         /// - A key set to an empty string (`""`) or an empty array (`[]`) is ignored.<br/>
         /// - A key you omit from the request keeps its current value.<br/>
-        /// The `metadata` field of the item does not change. If the merged result contains more than 50 pairs, the request fails.<br/>
+        /// The `metadata` field of the item does not change. If the merged result contains more than 50 pairs, the request fails. If the request adds new keys and the knowledge store then has more than 256 metadata keys, the request fails. For how the platform counts keys, see the `item_metadata` field of the request.<br/>
         /// To replace all item metadata in a single call, use the [`PUT`](/v1.3/api-reference/knowledge-store-items/replace-item-metadata) method of the `/knowledge-stores/{knowledge_store_id}/items/{item_id}/item-metadata` endpoint instead.
         /// </summary>
         /// <param name="knowledgeStoreId"></param>
@@ -69,7 +69,14 @@ namespace TwelveLabs
         /// - String values can have up to 8192 characters.<br/>
         /// - The strings in an array can have up to 8192 characters in total.<br/>
         /// Values can be a string, a number, a boolean, an array of strings, or `null` to delete the key. A nested object and an array containing anything other than strings are rejected.<br/>
-        /// An integer must fit in 53 bits (-9007199254740991 to 9007199254740991). Send a wider integer, or an identifier that must be preserved verbatim, as a string.
+        /// An integer must fit in 53 bits (-9007199254740991 to 9007199254740991). Send a wider integer, or an identifier that must be preserved verbatim, as a string.<br/>
+        /// The knowledge store can have up to 256 metadata keys in total. The count has the following rules:<br/>
+        /// - A metadata key is defined by its name, its field, and the type of its value.<br/>
+        /// - A key counts once, regardless of the number of items that have it.<br/>
+        /// - A key stops counting only when no item in the knowledge store has it.<br/>
+        /// - A request adds a new key when no item in the knowledge store has that key.<br/>
+        /// - The keys of the `metadata` field of the item, which the platform copies from the asset, count too.<br/>
+        /// To list the metadata keys of the knowledge store, use the [`GET`](/v1.3/api-reference/knowledge-store-metadata-keys/list) method of the `/knowledge-stores/{knowledge_store_id}/metadata-keys` endpoint. To remove a metadata key of the `item_metadata` field, use the [`DELETE`](/v1.3/api-reference/knowledge-store-metadata-keys/delete) method of the `/knowledge-stores/{knowledge_store_id}/metadata-keys/{metadata_key_id}` endpoint.
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>

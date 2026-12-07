@@ -202,6 +202,15 @@ namespace TwelveLabs
         /// <summary>
         ///
         /// </summary>
+        public KnowledgeStoreMetadataKeysClient KnowledgeStoreMetadataKeys => new KnowledgeStoreMetadataKeysClient(HttpClient, baseUri: null, authorizations: Authorizations, options: Options)
+        {
+            ReadResponseAsString = ReadResponseAsString,
+            JsonSerializerContextProvider = JsonSerializerContextProvider,
+        };
+
+        /// <summary>
+        ///
+        /// </summary>
         public KnowledgeStoresClient KnowledgeStores => new KnowledgeStoresClient(HttpClient, baseUri: null, authorizations: Authorizations, options: Options)
         {
             ReadResponseAsString = ReadResponseAsString,
