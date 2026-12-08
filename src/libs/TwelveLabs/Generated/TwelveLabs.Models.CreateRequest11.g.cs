@@ -121,7 +121,7 @@ namespace TwelveLabs
         /// |:----------|:---------|:------------|:-------|<br/>
         /// | String | `=` | Matches results equal to the specified value. | `{"field": "value"}`<br/>
         /// | Array of strings | `=` | Matches results with any value in the specified array. Supported only for `id`. | `{"id": ["value1", "value2"]}` |<br/>
-        /// | Numeric (integer, float) | `=`, `lte`, `gte` | Matches results equal to or within a range of the specified value. | `{"field": number}` or `{"field": { "gte": number, "lte": number }}` |<br/>
+        /// | Numeric (integer, float) | `=`, `lte`, `gte` | Matches results equal to or within a range of the specified value. The `lte` and `gte` operators are supported only for `duration`, `width`, `height`, and `size`. | `{"field": number}` or `{"field": { "gte": number, "lte": number }}` |<br/>
         /// | Boolean | `=` | Matches results equal to the specified boolean value. | `{"field": true}` or `{"field": false}`. |<br/>
         /// &lt;br/&gt;<br/>
         /// **System-generated metadata**<br/>
@@ -137,8 +137,9 @@ namespace TwelveLabs
         /// &lt;br/&gt;<br/>
         /// **User-defined metadata**<br/>
         /// To filter by user-defined metadata:<br/>
-        /// 1. Add metadata to your video by calling the [`PATCH`](/v1.3/api-reference/videos/update) method of the `/indexes/{index_id}/videos/{video_id}` endpoint<br/>
-        /// 2. Reference the custom field in your filter object. For example, to filter videos where a custom field named `needsReview` of type boolean is `true`, use `{"needs_review": true}`.<br/>
+        /// 1. Add user-defined metadata to your asset by calling the [`PATCH`](/v1.3/api-reference/upload-content/direct-uploads/update-user-metadata) method of the `/assets/{asset_id}/user-metadata` endpoint.<br/>
+        /// 2. Reference the user-defined key in your filter object. For example, to filter results where a user-defined key named `needsReview` of type boolean is `true`, use `{"needsReview": true}`.<br/>
+        /// User-defined metadata supports exact matches on string, numeric, and boolean values. The platform rejects `lte` and `gte` on a user-defined key, and an array as the filter value, with a `400` error and the `search_filter_invalid` code. A filter cannot match a key that stores an array value.<br/>
         /// For more details and examples, see the [Filter search results](/v1.3/docs/guides/search/filtering) page.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("filter")]
@@ -235,7 +236,7 @@ namespace TwelveLabs
         /// |:----------|:---------|:------------|:-------|<br/>
         /// | String | `=` | Matches results equal to the specified value. | `{"field": "value"}`<br/>
         /// | Array of strings | `=` | Matches results with any value in the specified array. Supported only for `id`. | `{"id": ["value1", "value2"]}` |<br/>
-        /// | Numeric (integer, float) | `=`, `lte`, `gte` | Matches results equal to or within a range of the specified value. | `{"field": number}` or `{"field": { "gte": number, "lte": number }}` |<br/>
+        /// | Numeric (integer, float) | `=`, `lte`, `gte` | Matches results equal to or within a range of the specified value. The `lte` and `gte` operators are supported only for `duration`, `width`, `height`, and `size`. | `{"field": number}` or `{"field": { "gte": number, "lte": number }}` |<br/>
         /// | Boolean | `=` | Matches results equal to the specified boolean value. | `{"field": true}` or `{"field": false}`. |<br/>
         /// &lt;br/&gt;<br/>
         /// **System-generated metadata**<br/>
@@ -251,8 +252,9 @@ namespace TwelveLabs
         /// &lt;br/&gt;<br/>
         /// **User-defined metadata**<br/>
         /// To filter by user-defined metadata:<br/>
-        /// 1. Add metadata to your video by calling the [`PATCH`](/v1.3/api-reference/videos/update) method of the `/indexes/{index_id}/videos/{video_id}` endpoint<br/>
-        /// 2. Reference the custom field in your filter object. For example, to filter videos where a custom field named `needsReview` of type boolean is `true`, use `{"needs_review": true}`.<br/>
+        /// 1. Add user-defined metadata to your asset by calling the [`PATCH`](/v1.3/api-reference/upload-content/direct-uploads/update-user-metadata) method of the `/assets/{asset_id}/user-metadata` endpoint.<br/>
+        /// 2. Reference the user-defined key in your filter object. For example, to filter results where a user-defined key named `needsReview` of type boolean is `true`, use `{"needsReview": true}`.<br/>
+        /// User-defined metadata supports exact matches on string, numeric, and boolean values. The platform rejects `lte` and `gte` on a user-defined key, and an array as the filter value, with a `400` error and the `search_filter_invalid` code. A filter cannot match a key that stores an array value.<br/>
         /// For more details and examples, see the [Filter search results](/v1.3/docs/guides/search/filtering) page.
         /// </param>
         /// <param name="includeUserMetadata">

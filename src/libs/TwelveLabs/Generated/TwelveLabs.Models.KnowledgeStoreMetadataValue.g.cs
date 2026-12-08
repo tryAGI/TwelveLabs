@@ -5,7 +5,7 @@
 namespace TwelveLabs
 {
     /// <summary>
-    /// A single custom-metadata value: a string, a number, a boolean, or an array of strings. The value keeps the JSON type sent; a nested object, an array containing anything other than strings, and a null value are rejected. An integer must fit in 53 bits (-9007199254740991 to 9007199254740991). A wider integer, or an identifier that must be preserved verbatim, must be sent as a string.
+    /// A single custom-metadata value: a string, a number, a boolean, or an array of strings. The value keeps the JSON type sent; a nested object, an array containing anything other than strings, and a null value are rejected. Integers must be between -9007199254740991 and 9007199254740991. A value outside this range, or an identifier that must be preserved verbatim, must be sent as a string.
     /// </summary>
     public readonly partial struct KnowledgeStoreMetadataValue : global::System.IEquatable<KnowledgeStoreMetadataValue>
     {

@@ -9,7 +9,7 @@ namespace TwelveLabs
     public sealed partial class UpdateRequest5
     {
         /// <summary>
-        /// Metadata that helps you categorize your assets. The object contains user-defined keys and values, where keys are strings. Each value is a string, a number, a boolean, or an array of strings. Send an integer wider than 53 bits (-9007199254740991 to 9007199254740991), and any identifier you want preserved verbatim, as a string.<br/>
+        /// Metadata that helps you categorize your assets. The object contains user-defined keys and values, where keys are strings. Each value is a string, a number, a boolean, or an array of strings. Integers must be between -9007199254740991 and 9007199254740991. Send values outside this range, and any identifier you want preserved verbatim, as a string.<br/>
         /// **Example**:<br/>
         /// ```JSON<br/>
         /// "user_metadata": {<br/>
@@ -34,7 +34,7 @@ namespace TwelveLabs
         /// Initializes a new instance of the <see cref="UpdateRequest5" /> class.
         /// </summary>
         /// <param name="userMetadata">
-        /// Metadata that helps you categorize your assets. The object contains user-defined keys and values, where keys are strings. Each value is a string, a number, a boolean, or an array of strings. Send an integer wider than 53 bits (-9007199254740991 to 9007199254740991), and any identifier you want preserved verbatim, as a string.<br/>
+        /// Metadata that helps you categorize your assets. The object contains user-defined keys and values, where keys are strings. Each value is a string, a number, a boolean, or an array of strings. Integers must be between -9007199254740991 and 9007199254740991. Send values outside this range, and any identifier you want preserved verbatim, as a string.<br/>
         /// **Example**:<br/>
         /// ```JSON<br/>
         /// "user_metadata": {<br/>
