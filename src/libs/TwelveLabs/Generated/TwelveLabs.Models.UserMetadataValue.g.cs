@@ -5,7 +5,7 @@
 namespace TwelveLabs
 {
     /// <summary>
-    /// A single metadata value: a string, a number, a boolean, or an array of strings. The platform stores the value with the type you send. It rejects a nested object and an array that contains anything but strings. Send an integer wider than 53 bits (-9007199254740991 to 9007199254740991) and any identifier you want preserved verbatim as a string.
+    /// A single metadata value: a string, a number, a boolean, or an array of strings. The platform stores the value with the type you send. It rejects a nested object and an array that contains anything but strings. Integers must be between -9007199254740991 and 9007199254740991. Send values outside this range and any identifier you want preserved verbatim as a string.
     /// </summary>
     public readonly partial struct UserMetadataValue : global::System.IEquatable<UserMetadataValue>
     {

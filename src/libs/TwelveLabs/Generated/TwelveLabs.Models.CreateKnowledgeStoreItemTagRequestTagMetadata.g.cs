@@ -11,7 +11,7 @@ namespace TwelveLabs
     /// - String values can have up to 8192 characters.<br/>
     /// - The strings in an array can have up to 8192 characters in total.<br/>
     /// Values can be a string, a number, a boolean, or an array of strings. A nested object, an array containing anything other than strings, and a null value are rejected.<br/>
-    /// An integer must fit in 53 bits (-9007199254740991 to 9007199254740991). Send a wider integer, or an identifier that must be preserved verbatim, as a string.
+    /// Integers must be between -9007199254740991 and 9007199254740991. Send a value outside this range, or an identifier that must be preserved verbatim, as a string.
     /// </summary>
     public sealed partial class CreateKnowledgeStoreItemTagRequestTagMetadata
     {

@@ -83,7 +83,7 @@ namespace TwelveLabs
         /// Default Value: false
         /// </param>
         /// <param name="userMetadata">
-        /// Metadata that helps you categorize your assets. You can specify a list of keys and values. Keys are strings, and values can be a string, a number, a boolean, or an array of strings. A key set to an empty string (`""`) or an empty array (`[]`) is ignored, and a key set to `null` deletes that key. Send an integer wider than 53 bits (-9007199254740991 to 9007199254740991), and any identifier you want preserved verbatim, as a string.<br/>
+        /// Metadata that helps you categorize your assets. You can specify a list of keys and values. Keys are strings, and values can be a string, a number, a boolean, or an array of strings. A key set to an empty string (`""`) or an empty array (`[]`) is ignored, and a key set to `null` deletes that key. Integers must be between -9007199254740991 and 9007199254740991. Send values outside this range, and any identifier you want preserved verbatim, as a string.<br/>
         /// When omitted, the platform keeps the existing metadata of the associated asset. When provided, the platform merges these keys into the metadata of the associated asset, replacing matching keys. Changes apply to all indexed assets associated with that asset across all indexes.
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
