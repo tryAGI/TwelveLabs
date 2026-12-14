@@ -17,7 +17,6 @@ namespace TwelveLabs
         /// </param>
         /// <param name="assetIds"></param>
         /// <param name="assetTypes"></param>
-        /// <param name="filename"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::TwelveLabs.ApiException"></exception>
@@ -26,7 +25,6 @@ namespace TwelveLabs
             int? pageLimit = default,
             global::System.Collections.Generic.IList<string>? assetIds = default,
             global::System.Collections.Generic.IList<global::TwelveLabs.AssetsGetParametersAssetTypesSchemaItems>? assetTypes = default,
-            string? filename = default,
             global::TwelveLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
@@ -42,7 +40,6 @@ namespace TwelveLabs
         /// </param>
         /// <param name="assetIds"></param>
         /// <param name="assetTypes"></param>
-        /// <param name="filename"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::TwelveLabs.ApiException"></exception>
@@ -51,7 +48,6 @@ namespace TwelveLabs
             int? pageLimit = default,
             global::System.Collections.Generic.IList<string>? assetIds = default,
             global::System.Collections.Generic.IList<global::TwelveLabs.AssetsGetParametersAssetTypesSchemaItems>? assetTypes = default,
-            string? filename = default,
             global::TwelveLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
     }
