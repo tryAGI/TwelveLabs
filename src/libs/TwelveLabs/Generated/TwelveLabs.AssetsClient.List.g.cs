@@ -30,16 +30,14 @@ namespace TwelveLabs
             ref int? page,
             ref int? pageLimit,
             global::System.Collections.Generic.IList<string>? assetIds,
-            global::System.Collections.Generic.IList<global::TwelveLabs.AssetsGetParametersAssetTypesSchemaItems>? assetTypes,
-            ref string? filename);
+            global::System.Collections.Generic.IList<global::TwelveLabs.AssetsGetParametersAssetTypesSchemaItems>? assetTypes);
         partial void PrepareListRequest(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
             int? page,
             int? pageLimit,
             global::System.Collections.Generic.IList<string>? assetIds,
-            global::System.Collections.Generic.IList<global::TwelveLabs.AssetsGetParametersAssetTypesSchemaItems>? assetTypes,
-            string? filename);
+            global::System.Collections.Generic.IList<global::TwelveLabs.AssetsGetParametersAssetTypesSchemaItems>? assetTypes);
         partial void ProcessListResponse(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpResponseMessage httpResponseMessage);
@@ -62,7 +60,6 @@ namespace TwelveLabs
         /// </param>
         /// <param name="assetIds"></param>
         /// <param name="assetTypes"></param>
-        /// <param name="filename"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::TwelveLabs.ApiException"></exception>
@@ -71,7 +68,6 @@ namespace TwelveLabs
             int? pageLimit = default,
             global::System.Collections.Generic.IList<string>? assetIds = default,
             global::System.Collections.Generic.IList<global::TwelveLabs.AssetsGetParametersAssetTypesSchemaItems>? assetTypes = default,
-            string? filename = default,
             global::TwelveLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -80,7 +76,6 @@ namespace TwelveLabs
                 pageLimit: pageLimit,
                 assetIds: assetIds,
                 assetTypes: assetTypes,
-                filename: filename,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
             ).ConfigureAwait(false);
@@ -100,7 +95,6 @@ namespace TwelveLabs
         /// </param>
         /// <param name="assetIds"></param>
         /// <param name="assetTypes"></param>
-        /// <param name="filename"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::TwelveLabs.ApiException"></exception>
@@ -109,7 +103,6 @@ namespace TwelveLabs
             int? pageLimit = default,
             global::System.Collections.Generic.IList<string>? assetIds = default,
             global::System.Collections.Generic.IList<global::TwelveLabs.AssetsGetParametersAssetTypesSchemaItems>? assetTypes = default,
-            string? filename = default,
             global::TwelveLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -120,8 +113,7 @@ namespace TwelveLabs
                 page: ref page,
                 pageLimit: ref pageLimit,
                 assetIds: assetIds,
-                assetTypes: assetTypes,
-                filename: ref filename);
+                assetTypes: assetTypes);
 
 
             var __authorizations = global::TwelveLabs.EndPointSecurityResolver.ResolveAuthorizations(
@@ -154,7 +146,6 @@ namespace TwelveLabs
                                 .AddOptionalParameter("page_limit", pageLimit?.ToString())
                                 .AddOptionalParameter("asset_ids", assetIds, delimiter: ",", explode: true)
                                 .AddOptionalParameter("asset_types", assetTypes, selector: static x => x.ToValueString(), delimiter: ",", explode: true)
-                                .AddOptionalParameter("filename", filename)
                                 ;
                             var __path = __pathBuilder.ToString();
                 __path = global::TwelveLabs.AutoSDKRequestOptionsSupport.AppendQueryParameters(
@@ -199,8 +190,7 @@ namespace TwelveLabs
                     page: page,
                     pageLimit: pageLimit,
                     assetIds: assetIds,
-                    assetTypes: assetTypes,
-                    filename: filename);
+                    assetTypes: assetTypes);
 
                 return __httpRequest;
             }
