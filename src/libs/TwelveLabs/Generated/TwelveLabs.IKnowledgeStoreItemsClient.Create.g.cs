@@ -9,8 +9,14 @@ namespace TwelveLabs
         /// <summary>
         /// Create a knowledge store item<br/>
         /// This method adds an asset to a knowledge store for processing.<br/>
-        /// The operation is asynchronous. The item is created immediately with the `queued`<br/>
-        /// status and processed in the background.<br/>
+        /// The operation is asynchronous. A `202` response means the platform has<br/>
+        /// accepted the item for background processing. The item starts in the<br/>
+        /// `pending` or `queued` status. When listing items that are waiting for<br/>
+        /// processing, filter by both statuses: `status=pending&amp;status=queued`.<br/>
+        /// A `429` response means no item was created. You must retry the request<br/>
+        /// yourself. If the response includes `Retry-After`, wait at least the<br/>
+        /// specified number of seconds, or until the specified HTTP date, before<br/>
+        /// retrying. Otherwise, retry with exponential backoff.<br/>
         /// **Asset size limits**:<br/>
         /// - **Video**: Up to 10 GB<br/>
         /// - **Images**: Up to 32 MB<br/>
@@ -30,8 +36,14 @@ namespace TwelveLabs
         /// <summary>
         /// Create a knowledge store item<br/>
         /// This method adds an asset to a knowledge store for processing.<br/>
-        /// The operation is asynchronous. The item is created immediately with the `queued`<br/>
-        /// status and processed in the background.<br/>
+        /// The operation is asynchronous. A `202` response means the platform has<br/>
+        /// accepted the item for background processing. The item starts in the<br/>
+        /// `pending` or `queued` status. When listing items that are waiting for<br/>
+        /// processing, filter by both statuses: `status=pending&amp;status=queued`.<br/>
+        /// A `429` response means no item was created. You must retry the request<br/>
+        /// yourself. If the response includes `Retry-After`, wait at least the<br/>
+        /// specified number of seconds, or until the specified HTTP date, before<br/>
+        /// retrying. Otherwise, retry with exponential backoff.<br/>
         /// **Asset size limits**:<br/>
         /// - **Video**: Up to 10 GB<br/>
         /// - **Images**: Up to 32 MB<br/>
@@ -51,8 +63,14 @@ namespace TwelveLabs
         /// <summary>
         /// Create a knowledge store item<br/>
         /// This method adds an asset to a knowledge store for processing.<br/>
-        /// The operation is asynchronous. The item is created immediately with the `queued`<br/>
-        /// status and processed in the background.<br/>
+        /// The operation is asynchronous. A `202` response means the platform has<br/>
+        /// accepted the item for background processing. The item starts in the<br/>
+        /// `pending` or `queued` status. When listing items that are waiting for<br/>
+        /// processing, filter by both statuses: `status=pending&amp;status=queued`.<br/>
+        /// A `429` response means no item was created. You must retry the request<br/>
+        /// yourself. If the response includes `Retry-After`, wait at least the<br/>
+        /// specified number of seconds, or until the specified HTTP date, before<br/>
+        /// retrying. Otherwise, retry with exponential backoff.<br/>
         /// **Asset size limits**:<br/>
         /// - **Video**: Up to 10 GB<br/>
         /// - **Images**: Up to 32 MB<br/>

@@ -48,8 +48,14 @@ namespace TwelveLabs
         /// <summary>
         /// Create a knowledge store item<br/>
         /// This method adds an asset to a knowledge store for processing.<br/>
-        /// The operation is asynchronous. The item is created immediately with the `queued`<br/>
-        /// status and processed in the background.<br/>
+        /// The operation is asynchronous. A `202` response means the platform has<br/>
+        /// accepted the item for background processing. The item starts in the<br/>
+        /// `pending` or `queued` status. When listing items that are waiting for<br/>
+        /// processing, filter by both statuses: `status=pending&amp;status=queued`.<br/>
+        /// A `429` response means no item was created. You must retry the request<br/>
+        /// yourself. If the response includes `Retry-After`, wait at least the<br/>
+        /// specified number of seconds, or until the specified HTTP date, before<br/>
+        /// retrying. Otherwise, retry with exponential backoff.<br/>
         /// **Asset size limits**:<br/>
         /// - **Video**: Up to 10 GB<br/>
         /// - **Images**: Up to 32 MB<br/>
@@ -80,8 +86,14 @@ namespace TwelveLabs
         /// <summary>
         /// Create a knowledge store item<br/>
         /// This method adds an asset to a knowledge store for processing.<br/>
-        /// The operation is asynchronous. The item is created immediately with the `queued`<br/>
-        /// status and processed in the background.<br/>
+        /// The operation is asynchronous. A `202` response means the platform has<br/>
+        /// accepted the item for background processing. The item starts in the<br/>
+        /// `pending` or `queued` status. When listing items that are waiting for<br/>
+        /// processing, filter by both statuses: `status=pending&amp;status=queued`.<br/>
+        /// A `429` response means no item was created. You must retry the request<br/>
+        /// yourself. If the response includes `Retry-After`, wait at least the<br/>
+        /// specified number of seconds, or until the specified HTTP date, before<br/>
+        /// retrying. Otherwise, retry with exponential backoff.<br/>
         /// **Asset size limits**:<br/>
         /// - **Video**: Up to 10 GB<br/>
         /// - **Images**: Up to 32 MB<br/>
@@ -582,6 +594,80 @@ namespace TwelveLabs
                                         h => h.Key,
                                         h => h.Value));
                             }
+                            // You have exceeded a request rate limit (`too_many_requests`), or your ingestion queue has reached its capacity (`ingestion_queue_limit_exceeded`). For ingestion admission, retry only if `params.additional <= params.limit`; otherwise reduce the request or change the limit, since waiting cannot make it fit. No item was created. For a queue capacity limit, retry after queued items finish processing. If `Retry-After` is present, wait at least the specified number of seconds or until the specified HTTP date before retrying. Otherwise, retry with exponential backoff.
+                            if ((int)__response.StatusCode == 429)
+                            {
+                                string? __content_429 = null;
+                                global::System.Exception? __exception_429 = null;
+                                global::TwelveLabs.KnowledgeStoreRateLimitError? __value_429 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_429 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_429 = __content_429 is not { Length: > 0 } ? null : global::TwelveLabs.KnowledgeStoreRateLimitError.FromJson(__content_429, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_429 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_429 = __content_429 is not { Length: > 0 } ? null : global::TwelveLabs.KnowledgeStoreRateLimitError.FromJson(__content_429, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_429 = __ex;
+                                }
+
+
+                                throw global::TwelveLabs.ApiException<global::TwelveLabs.KnowledgeStoreRateLimitError>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_429 is { Length: > 0 } ? __content_429 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_429,
+                                    responseBody: __content_429,
+                                    responseObject: __value_429,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
+                            // The platform is temporarily unable to accept new items. Retry the request with exponential backoff.
+                            if ((int)__response.StatusCode == 503)
+                            {
+                                string? __content_503 = null;
+                                global::System.Exception? __exception_503 = null;
+                                global::TwelveLabs.FlatErrorResponse? __value_503 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_503 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_503 = __content_503 is not { Length: > 0 } ? null : global::TwelveLabs.FlatErrorResponse.FromJson(__content_503, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_503 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_503 = __content_503 is not { Length: > 0 } ? null : global::TwelveLabs.FlatErrorResponse.FromJson(__content_503, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_503 = __ex;
+                                }
+
+
+                                throw global::TwelveLabs.ApiException<global::TwelveLabs.FlatErrorResponse>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_503 is { Length: > 0 } ? __content_503 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_503,
+                                    responseBody: __content_503,
+                                    responseObject: __value_503,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
 
                             if (__effectiveReadResponseAsString)
                             {
@@ -681,8 +767,14 @@ namespace TwelveLabs
         /// <summary>
         /// Create a knowledge store item<br/>
         /// This method adds an asset to a knowledge store for processing.<br/>
-        /// The operation is asynchronous. The item is created immediately with the `queued`<br/>
-        /// status and processed in the background.<br/>
+        /// The operation is asynchronous. A `202` response means the platform has<br/>
+        /// accepted the item for background processing. The item starts in the<br/>
+        /// `pending` or `queued` status. When listing items that are waiting for<br/>
+        /// processing, filter by both statuses: `status=pending&amp;status=queued`.<br/>
+        /// A `429` response means no item was created. You must retry the request<br/>
+        /// yourself. If the response includes `Retry-After`, wait at least the<br/>
+        /// specified number of seconds, or until the specified HTTP date, before<br/>
+        /// retrying. Otherwise, retry with exponential backoff.<br/>
         /// **Asset size limits**:<br/>
         /// - **Video**: Up to 10 GB<br/>
         /// - **Images**: Up to 32 MB<br/>
